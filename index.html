@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>記憶の館 - 謎解きゲーム</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@500;700&family=Zen+Kaku+Gothic+New:wght@500;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="noise"></div>
+    <main class="game-shell">
+      <header class="topbar">
+        <div class="brand">
+          <span class="brand-mark">記</span>
+          <div>
+            <p>CASE 04</p>
+            <strong>記憶の館</strong>
+          </div>
+        </div>
+        <div class="progress" aria-label="謎の進行状況">
+          <span class="progress-label">調査進行度</span>
+          <div class="progress-track"><span id="progressBar"></span></div>
+          <span id="progressText">01 / 03</span>
+        </div>
+      </header>
+
+      <section class="story-card" id="storyCard">
+        <div class="stage-index" id="stageIndex">第一の謎</div>
+        <div class="story-copy">
+          <p class="eyebrow" id="eyebrow">封印された書庫</p>
+          <h1 id="stageTitle">消えた文字を探せ</h1>
+          <p id="stageDescription">古い書物には、規則を読み解くと現れる文字が隠されている。</p>
+        </div>
+      </section>
+
+      <section class="puzzle-panel" id="puzzlePanel"></section>
+
+      <div class="message" id="message" role="status" aria-live="polite"></div>
+    </main>
+
+    <template id="stage1">
+      <div class="puzzle-layout">
+        <aside class="clue-card">
+          <span class="clue-number">Ⅰ</span>
+          <p>書架に並ぶ三冊の書物には、次のような印が刻まれている。</p>
+          <div class="clue-symbols">
+            <span>赤</span><b>●</b><span>青</span><b>■</b><span>緑</span><b>▲</b>
+          </div>
+          <p class="clue-note">「赤は丸、青は四角、緑は三角」——この規則を守るものはどれ？</p>
+        </aside>
+        <div class="choice-area">
+          <p class="section-label">封印を解く印を選択</p>
+          <div class="seal-grid" role="radiogroup" aria-label="印の選択">
+            <button class="seal" data-answer="false" role="radio" aria-checked="false"><b>●</b><span>赤</span></button>
+            <button class="seal" data-answer="false" role="radio" aria-checked="false"><b>▲</b><span>青</span></button>
+            <button class="seal" data-answer="true" role="radio" aria-checked="false"><b>▲</b><span>緑</span></button>
+            <button class="seal" data-answer="false" role="radio" aria-checked="false"><b>■</b><span>緑</span></button>
+          </div>
+        </div>
+      </div>
+    </template>
+
+    <template id="stage2">
+      <div class="puzzle-layout cipher-layout">
+        <aside class="clue-card">
+          <span class="clue-number">Ⅱ</span>
+          <p>懐中時計の裏には、欠けた文字盤がある。</p>
+          <div class="cipher-code">
+            <span>む</span><i>→</i><span>み</span>
+            <span>め</span><i>→</i><span>も</span>
+          </div>
+          <p class="clue-note">「む→み」「め→も」は、五十音を一段前へ進める規則だ。ならば「と」は何になる？</p>
+        </aside>
+        <div class="choice-area">
+          <p class="section-label">時計の針を合わせる</p>
+          <div class="kana-grid" role="radiogroup" aria-label="答えの選択">
+            <button class="kana" data-answer="false" role="radio" aria-checked="false">ど</button>
+            <button class="kana" data-answer="false" role="radio" aria-checked="false">て</button>
+            <button class="kana" data-answer="true" role="radio" aria-checked="false">な</button>
+            <button class="kana" data-answer="false" role="radio" aria-checked="false">に</button>
+          </div>
+        </div>
+      </div>
+    </template>
+
+    <template id="stage3">
+      <div class="puzzle-layout final-layout">
+        <aside class="clue-card">
+          <span class="clue-number">Ⅲ</span>
+          <p>最後の扉には、四桁の鍵が必要だ。</p>
+          <div class="final-clues">
+            <p><span>木</span><b>3</b></p>
+            <p><span>水</span><b>1</b></p>
+            <p><span>日</span><b>4</b></p>
+            <p><span>金</span><b>7</b></p>
+          </div>
+          <p class="clue-note">上から「木・水・日・金」の順に並べ、四桁の鍵を完成させよ。</p>
+        </aside>
+        <div class="choice-area">
+          <p class="section-label">最終コードを入力</p>
+          <div class="code-input" id="codeInput">
+            <input maxlength="1" inputmode="numeric" aria-label="1桁目" />
+            <input maxlength="1" inputmode="numeric" aria-label="2桁目" />
+            <input maxlength="1" inputmode="numeric" aria-label="3桁目" />
+            <input maxlength="1" inputmode="numeric" aria-label="4桁目" />
+          </div>
+        </div>
+      </div>
+    </template>
+
+    <script src="script.js"></script>
+  </body>
+</html>
